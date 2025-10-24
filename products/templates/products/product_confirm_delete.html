@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Xóa sản phẩm{% endblock %}
+{% block content %}
+<h1>Xóa sản phẩm</h1>
+<p>Bạn có chắc muốn xóa "{{ product.name }}"?</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Xóa</button>
+{% endblock %}

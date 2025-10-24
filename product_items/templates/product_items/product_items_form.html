@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Thêm/Sửa bộ phận treong sản phẩm{% endblock %}
+{% block content %}
+<h2>{{ action }} Product Item</h2>
+<form method="post">
+  {% csrf_token %}
+  <label for="id_product">Chọn sản phẩm:</label><br>
+  {{ form.product }}<br><br>
+  {{ form.product.field.queryset }}<br><br>
+
+  <label for="id_name">Tên bộ phận:</label><br>
+  {{ form.name }}<br><br>
+
+  <label for="id_quantity">Số lượng:</label><br>
+  {{ form.quantity }}<br><br>
+
+  <label for="id_note">Ghi chú:</label><br>
+  {{ form.note }}<br><br>
+
+  <button type="submit">{{ action }}</button>
+</form>
+<a href="{% url 'product_items_list' %}">Quay lại danh sách</a>
+{% endblock %}

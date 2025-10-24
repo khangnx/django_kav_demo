@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Danh sách Product Items{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Danh sách Product Items</h2>
+    <a href="{% url 'product_item_create' %}" class="add-button">➕ Thêm sản phẩm mới</a>
+
+    {% if items %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Tên Item</th>
+                    <th>Số lượng</th>
+                    <th>Sản phẩm</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td><strong>{{ item.name }}</strong></td>
+                    <td>{{ item.quantity }}</td>
+                    <td><em>{{ item.product.name }}</em></td>
+                    <td>
+                        <a href="{% url 'product_item_update' item.id %}" class="button">✏️ Sửa</a>
+                        <a href="{% url 'product_item_delete' item.id %}" class="button delete">🗑️ Xóa</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="alert alert-info">Không có sản phẩm nào.</div>
+    {% endif %}
+</div>
+{% endblock %}

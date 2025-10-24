@@ -1,0 +1,26 @@
+version: '3.9'
+
+services:
+  kav_db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: django_kav_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  web:
+    build: .
+    command: python manage.py runserver 0.0.0.0:8001
+    volumes:
+      - .:/app
+    ports:
+      - "8001:8001"
+    depends_on:
+      - kav_db
+
+volumes:
+  postgres_data:

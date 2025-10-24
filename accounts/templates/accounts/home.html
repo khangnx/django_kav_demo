@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home Page{% endblock %}
+{% block content %}
+<style>
+    .category-card {
+        text-align: center;
+        padding: 20px;
+        border: 1px solid #ddd;
+        transition: all 0.3s ease;
+        height: 100%;
+        background-color: #fff;
+        border-radius: 10px;
+    }
+    .category-card:hover {
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transform: translateY(-5px);
+        color: #0d1b3e;
+    }
+    .category-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        margin-bottom: 10px;
+        border-radius: 8px;
+    }
+    .category-title {
+        font-weight: bold;
+        font-size: 16px;
+        margin-bottom: 5px;
+    }
+    .category-subtitle {
+        font-size: 14px;
+        color: #555;
+    }
+    .section-title {
+        font-weight: bold;
+        font-size: 18px;
+        margin-bottom: 15px;
+        border-bottom: 2px solid #000;
+        display: inline-block;
+    }
+</style>
+
+<div class="container my-4">
+    <h2 class="section-title">DANH MỤC NỔI BẬT</h2>
+    <div class="row g-3">
+        <!-- PC GAMING -->
+        <div class="col-12 col-md-6">
+            <div class="category-card">
+                <img src="{% static 'images/pc_1.png' %}" alt="PC Gaming" width="450"/>
+                <div class="category-title">PC GAMING</div>
+                <div class="category-subtitle">Rẻ nhất Hà Nội</div>
+            </div>
+        </div>
+        <!-- PC ĐỒ HỌA -->
+        <div class="col-12 col-md-6">
+            <div class="category-card">
+                <img src="{% static 'images/pc_2.png' %}" alt="PC Đồ Họa" width="450"/>
+                <div class="category-title">PC ĐỒ HỌA - VĂN PHÒNG</div>
+                <div class="category-subtitle">Tối ưu công việc - Tối thiểu giá thành</div>
+            </div>
+        </div>
+        <!-- MÀN HÌNH -->
+        <div class="col-12 col-md-6">
+            <div class="category-card">
+                <img src="{% static 'images/pc_3.jpg' %}" alt="Màn Hình"/>
+                <div class="category-title">HÌNH MÁY TÍNH</div>
+                <div class="category-subtitle">Thế giới màn hình giá rẻ</div>
+            </div>
+        </div>
+        <!-- VGA -->
+        <div class="col-12 col-md-6">
+            <div class="category-card">
+                <img src="{% static 'images/pc_4.jpg' %}" alt="VGA Card" width="450"/>
+                <div class="category-title">VGA - CARD MÀN HÌNH</div>
+                <div class="category-subtitle">Tổng kho VGA rẻ nhất Hà Nội</div>
+            </div>
+        </div>
+        <!-- LAPTOP GAMING -->
+        <div class="col-12 col-md-6">
+            <div class="category-card">
+                <img src="{% static 'images/pc_5.jpg' %}" alt="Laptop Gaming"/>
+                <div class="category-title">LAPTOP GAMING</div>
+                <div class="category-subtitle">Giá rẻ - Cấu hình khủng</div>
+            </div>
+        </div>
+        <!-- LAPTOP NHẬP KHẨU -->
+        <div class="col-12 col-md-6">
+            <div class="category-card">
+                 <img src="{% static 'images/pc_6.jpg' %}" alt="Laptop Nhập Khẩu" width="450"/>
+                <div class="category-title">LAPTOP NHẬP KHẨU</div>
+                <div class="category-subtitle">Chính hãng - Giá rẻ - Bảo hành 1 đổi 1</div>
+            </div>
+        </div>
+        <!-- NINTENDO SWITCH -->
+        <div class="col-12 col-md-6">
+            <div class="category-card">
+                <img src="{% static 'images/pc_1.png' %}" alt="Nintendo Switch" width="450"/>
+                <div class="category-title">NINTENDO SWITCH</div>
+                <div class="category-subtitle">Giá rẻ - Chơi game tuyệt đỉnh</div>
+            </div>
+        </div>
+        <!-- GHẾ GAMING -->
+        <div class="col-12 col-md-6">
+            <div class="category-card">
+                <img src="{% static 'images/pc_4.jpg' %}" alt="Ghế Gaming"/>
+                <div class="category-title">GHẾ GAMING</div>
+                <div class="category-subtitle">Rẻ, hiện đại, tối ưu công năng</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

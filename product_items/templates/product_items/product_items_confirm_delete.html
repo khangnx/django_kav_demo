@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %} Xác nhận xóa {% endblock %}
+{% block content %}
+<h2>Xác nhận xóa</h2>
+<p>Bạn có chắc muốn xóa "{{ item.name }}"?</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Xóa</button>
+</form>
+{% url Hủy</a>
+{% endblock %}
