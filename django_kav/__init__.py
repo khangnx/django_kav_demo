@@ -1,0 +1,1 @@
+from services import celery_app  #để đảm bảo Django nhận diện Celery app ta nên thêm dòng này tại đây

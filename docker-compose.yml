@@ -11,6 +11,16 @@ services:
       - postgres_data:/var/lib/postgresql/data
     ports:
       - "5432:5432"
+  
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"       # Cổng AMQP để Django/Celery kết nối
+      - "15672:15672"     # Cổng web UI quản lý RabbitMQ
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
 
   web:
     build: .
@@ -21,6 +31,24 @@ services:
       - "8001:8001"
     depends_on:
       - kav_db
+  
+  celery:
+    build: .
+    command: celery -A services.celery_app worker --loglevel=info
+    volumes:
+      - .:/app
+    depends_on:
+      - web
+      - kav_db
+  
+  consumer: #nó đóng vai trò lấy dữ liệu từ RabbitMQ và kích hoạt task gửi email. Nếu không chạy service này, message sẽ nằm trong queue mà không được xử lý
+    build: .
+    command: python services/get_rabbit_mq.py
+    volumes:
+      - .:/app
+    depends_on:
+      - rabbitmq
+      - web
 
 volumes:
   postgres_data:

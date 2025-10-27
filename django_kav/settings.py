@@ -27,6 +27,10 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+CELERY_BROKER_URL = 'amqp://guest:guest@rabbitmq:5672//'
+CELERY_RESULT_BACKEND = 'django-db'
+CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True #Để RabbitMQ sẵn sàng khi Celery khởi động
+
 
 # Application definition
 
@@ -42,6 +46,7 @@ INSTALLED_APPS = [
     'products',
     'customers',
     'product_items',
+    'django_celery_results'
 ]
 
 MIDDLEWARE = [
@@ -141,4 +146,11 @@ REST_FRAMEWORK = {
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ),
 }
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'vfa.khangnx@gmail.com'        # Gmail của bạn
+EMAIL_HOST_PASSWORD = 'uxig voqx axmb yuwr'       # App Password (không dùng mật khẩu Gmail trực tiếp)
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
